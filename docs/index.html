@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<title>Turbo Racing 3D</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-state="menu">
+<canvas id="view"></canvas>
+
+<section class="screen panel side" data-show="menu">
+  <h1>TURBO<small>RACING 3D</small></h1>
+  <button class="primary" data-action="play">PLAY</button>
+  <button data-action="select">CAR SELECTION</button>
+  <p id="selected" class="muted"></p>
+  <p class="muted">W/S drive · A/D steer · Space brake · Shift nitro · Esc pause</p>
+</section>
+
+<section class="screen panel side" data-show="select">
+  <h2>CHOOSE YOUR CAR</h2>
+  <div class="row"><button data-action="prev" aria-label="Previous car">‹</button><strong id="carName"></strong><button data-action="next" aria-label="Next car">›</button></div>
+  <label>TOP SPEED<span class="bar"><i id="stat-top"></i></span></label><label>ACCELERATION<span class="bar"><i id="stat-accel"></i></span></label><label>HANDLING<span class="bar"><i id="stat-turn"></i></span></label><label>GRIP<span class="bar"><i id="stat-grip"></i></span></label>
+  <button class="primary" data-action="play">RACE</button>
+  <button data-action="menu">BACK</button>
+</section>
+
+<div class="screen hud" data-show="race paused">
+  <div class="panel top-left"><b id="pos"></b><span id="lap"></span></div>
+  <div class="panel top-right"><b id="time"></b><span id="best" class="muted"></span></div>
+  <canvas id="minimap" class="panel" width="160" height="160"></canvas>
+  <div id="dial"><div><b id="kmh">0</b><span class="muted">KM/H</span></div></div>
+  <div class="panel nitro">NITRO<span class="bar"><i id="nitro"></i></span></div>
+  <div id="count"></div>
+  <div id="warn"></div>
+  <button class="pause" data-action="pause">II</button>
+  <div class="touch">
+    <div><button data-key="KeyA">◀</button><button data-key="KeyD">▶</button></div>
+    <div><button data-key="ShiftLeft">N2O</button><button data-key="KeyS">▼</button><button data-key="KeyW">▲</button></div>
+  </div>
+</div>
+
+<section class="screen panel center" data-show="paused">
+  <h2>PAUSED</h2>
+  <button class="primary" data-action="resume">RESUME</button>
+  <button data-action="play">RESTART</button>
+  <button data-action="menu">MAIN MENU</button>
+</section>
+
+<section class="screen panel center" data-show="result">
+  <h2 id="verdict"></h2>
+  <p id="summary"></p>
+  <ol id="standings"></ol>
+  <div id="saveRow" class="row"><input id="driver" maxlength="16" placeholder="Your name" aria-label="Your name"><button data-action="save">SAVE TIME</button></div>
+  <h3 id="boardTitle"></h3>
+  <ol id="board"></ol>
+  <button class="primary" data-action="play">RESTART</button>
+  <button data-action="menu">MAIN MENU</button>
+</section>
+
+<script src="config.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

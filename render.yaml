@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: turbo-racing
+    runtime: python
+    plan: free
+    buildCommand: "true"
+    startCommand: python backend/server.py
